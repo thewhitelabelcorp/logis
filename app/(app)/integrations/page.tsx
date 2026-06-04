@@ -89,7 +89,7 @@ const CATEGORY_LABELS: Record<IntegrationCategory, string> = {
 
 const STATUS_DOT: Record<IntegrationStatus, string> = {
   connected: 'bg-green-400',
-  disconnected: 'bg-white/20',
+  disconnected: 'bg-black/12',
   degraded: 'bg-yellow-400',
 }
 
@@ -160,10 +160,10 @@ function IntegrationCard({
   return (
     <motion.div
       layout
-      className="flex items-center justify-between p-4 rounded-[12px] border border-hairline bg-surface-raised hover:border-white/20 transition-colors"
+      className="flex items-center justify-between p-4 rounded-[12px] border border-hairline bg-surface-raised hover:border-black/12 transition-colors"
     >
       <div className="flex items-center gap-4">
-        <div className="w-10 h-10 rounded-[10px] bg-white/5 border border-hairline flex items-center justify-center text-ink shrink-0">
+        <div className="w-10 h-10 rounded-[10px] bg-black/5 border border-hairline flex items-center justify-center text-ink shrink-0">
           {ICONS[integration.id] ?? (
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="10" />
@@ -193,7 +193,7 @@ function IntegrationCard({
 
       <div className="flex items-center gap-2 shrink-0">
         {connected && (
-          <span className="text-[10px] px-2 py-0.5 rounded-full bg-green-500/15 text-green-300 border border-green-500/20 font-medium uppercase tracking-wide">
+          <span className="text-[10px] px-2 py-0.5 rounded-full bg-green-500/10 text-green-700 border border-green-500/20 font-medium uppercase tracking-wide">
             Active
           </span>
         )}

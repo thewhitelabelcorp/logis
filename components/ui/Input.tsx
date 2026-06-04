@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 /* ── Shared styles ─────────────────────────────────────────────────────────── */
 
 const fieldBase =
-  'w-full rounded-[8px] border border-hairline bg-surface-raised px-3 py-2 text-[13px] text-ink placeholder:text-muted outline-none transition-colors focus:border-white/40 focus:ring-1 focus:ring-white/10 disabled:opacity-40 disabled:cursor-not-allowed'
+  'w-full rounded-[8px] border border-hairline bg-surface-raised px-3 py-2 text-[13px] text-ink placeholder:text-muted outline-none transition-colors focus:border-black/30 focus:ring-1 focus:ring-black/10 disabled:opacity-40 disabled:cursor-not-allowed'
 
 /* ── Input ─────────────────────────────────────────────────────────────────── */
 

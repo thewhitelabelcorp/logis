@@ -45,9 +45,9 @@ function isTokenValid(settings: AppSettings): boolean {
 
 function StatusBadge({ status }: { status: LeadStatus }) {
   const styles: Record<LeadStatus, string> = {
-    hot: 'bg-orange-500/15 text-orange-300 border-orange-500/25',
-    spam: 'bg-red-500/10 text-red-400 border-red-500/20',
-    pending: 'bg-white/5 text-steel border-hairline',
+    hot: 'bg-orange-500/10 text-orange-700 border-orange-500/25',
+    spam: 'bg-red-500/10 text-red-700 border-red-500/20',
+    pending: 'bg-black/5 text-steel border-hairline',
   }
   const labels: Record<LeadStatus, string> = {
     hot: '🔥 Hot',
@@ -84,7 +84,7 @@ function LeadCard({
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.2 }}
     >
-      <Card className="p-4 hover:border-white/15 transition-colors group">
+      <Card className="p-4 hover:border-black/10 transition-colors group">
         <div className="flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1 flex-wrap">
@@ -141,7 +141,7 @@ function LeadCard({
               <button
                 title="Reset to pending"
                 onClick={() => onMove(lead.id, 'pending')}
-                className="w-7 h-7 rounded-[6px] flex items-center justify-center text-muted hover:text-steel hover:bg-white/5 transition-colors"
+                className="w-7 h-7 rounded-[6px] flex items-center justify-center text-muted hover:text-steel hover:bg-black/5 transition-colors"
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
@@ -552,8 +552,8 @@ export default function LeadsPage() {
         {leads.length > 0 && (
           <div className="flex items-center justify-between mb-5">
             <div className="flex items-center gap-5 text-[12px]">
-              <span className="text-orange-300">🔥 {hotCount} hot</span>
-              <span className="text-red-400">🗑 {spamCount} spam</span>
+              <span className="text-orange-700">🔥 {hotCount} hot</span>
+              <span className="text-red-700">🗑 {spamCount} spam</span>
               <span className="text-muted">· {pendingCount} pending</span>
             </div>
             <button
@@ -589,7 +589,7 @@ export default function LeadsPage() {
                 {hotCount > 0 && (
                   <button
                     onClick={handleMoveAllHotToSpam}
-                    className="px-3 py-1.5 rounded-[8px] text-[12px] font-medium bg-surface-raised text-steel border border-hairline hover:border-white/20 transition-colors"
+                    className="px-3 py-1.5 rounded-[8px] text-[12px] font-medium bg-surface-raised text-steel border border-hairline hover:border-black/12 transition-colors"
                   >
                     Move all hot → spam
                   </button>
@@ -597,14 +597,14 @@ export default function LeadsPage() {
                 {spamCount > 0 && (
                   <button
                     onClick={handleMoveAllSpamToHot}
-                    className="px-3 py-1.5 rounded-[8px] text-[12px] font-medium bg-surface-raised text-steel border border-hairline hover:border-white/20 transition-colors"
+                    className="px-3 py-1.5 rounded-[8px] text-[12px] font-medium bg-surface-raised text-steel border border-hairline hover:border-black/12 transition-colors"
                   >
                     🔥 Move all spam → hot
                   </button>
                 )}
                 <button
                   onClick={handleResetAllTopending}
-                  className="px-3 py-1.5 rounded-[8px] text-[12px] font-medium bg-surface-raised text-steel border border-hairline hover:border-white/20 transition-colors"
+                  className="px-3 py-1.5 rounded-[8px] text-[12px] font-medium bg-surface-raised text-steel border border-hairline hover:border-black/12 transition-colors"
                 >
                   Reset all to pending
                 </button>

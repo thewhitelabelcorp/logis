@@ -116,7 +116,7 @@ function MessageBubble({ msg }: { msg: ChatMessage }) {
       {/* Avatar */}
       <div className={cn(
         'w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-[12px]',
-        isUser ? 'bg-white/15 text-ink' : 'bg-primary/15 border border-primary/20',
+        isUser ? 'bg-black/10 text-ink' : 'bg-primary/15 border border-primary/20',
       )}>
         {isUser ? <User className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5 text-primary" />}
       </div>
@@ -126,7 +126,7 @@ function MessageBubble({ msg }: { msg: ChatMessage }) {
         <div className={cn(
           'rounded-[14px] px-4 py-3 text-[13px] leading-relaxed',
           isUser
-            ? 'bg-white/10 text-ink rounded-tr-[4px]'
+            ? 'bg-black/8 text-ink rounded-tr-[4px]'
             : 'bg-surface-raised border border-hairline text-ink rounded-tl-[4px]',
         )}>
           {msg.isLoading ? (
@@ -395,7 +395,7 @@ export default function AssistantPage() {
                 <button
                   key={s.text}
                   onClick={() => { setInput(s.text); inputRef.current?.focus() }}
-                  className="flex items-start gap-2.5 px-3 py-2.5 rounded-[10px] border border-hairline bg-surface text-left hover:border-white/20 hover:bg-surface-raised transition-colors"
+                  className="flex items-start gap-2.5 px-3 py-2.5 rounded-[10px] border border-hairline bg-surface text-left hover:border-black/12 hover:bg-surface-raised transition-colors"
                 >
                   <span className="text-[16px] leading-none mt-0.5">{s.icon}</span>
                   <span className="text-[12px] text-steel leading-snug">{s.text}</span>
@@ -426,7 +426,7 @@ export default function AssistantPage() {
       {/* Input */}
       <div className="shrink-0 border-t border-hairline bg-canvas px-4 py-4">
         <div className="max-w-4xl mx-auto flex gap-3 items-end">
-          <div className="flex-1 rounded-[12px] border border-hairline bg-surface-raised focus-within:border-white/30 transition-colors">
+          <div className="flex-1 rounded-[12px] border border-hairline bg-surface-raised focus-within:border-black/20 transition-colors">
             <textarea
               ref={inputRef}
               value={input}

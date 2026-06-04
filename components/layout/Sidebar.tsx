@@ -139,8 +139,8 @@ export function Sidebar() {
     <aside className="w-[220px] shrink-0 flex flex-col h-full border-r border-hairline bg-surface">
       <div className="px-5 py-4 border-b border-hairline">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-[8px] bg-white flex items-center justify-center">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="black">
+          <div className="w-7 h-7 rounded-[8px] bg-primary flex items-center justify-center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
               <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
             </svg>
           </div>
@@ -163,8 +163,8 @@ export function Sidebar() {
                 className={[
                   'flex items-center gap-3 px-3 py-2 rounded-[8px] text-[13px] font-medium transition-colors',
                   active
-                    ? 'bg-white/10 text-ink'
-                    : 'text-steel hover:bg-white/5 hover:text-ink',
+                    ? 'bg-primary/15 text-ink'
+                    : 'text-steel hover:bg-black/5 hover:text-ink',
                 ].join(' ')}
               >
                 <span className={active ? 'text-ink' : 'text-muted'}>{item.icon}</span>
@@ -197,7 +197,7 @@ export function Sidebar() {
 
       <div className="px-3 py-3 border-t border-hairline">
         <div className="flex items-center gap-3 px-3 py-2">
-          <div className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-[11px] font-bold text-ink">
+          <div className="w-7 h-7 rounded-full bg-black/10 flex items-center justify-center text-[11px] font-bold text-ink">
             AM
           </div>
           <div className="flex-1 min-w-0">

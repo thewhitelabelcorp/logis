@@ -219,7 +219,7 @@ function CreateEventModal({ open, onClose, onCreated }: {
 function EventCard({ event }: { event: CalendarEvent }) {
   return (
     <motion.div layout initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }}
-      className="flex gap-3 p-3 rounded-[10px] border border-hairline bg-surface-raised hover:border-white/20 transition-colors group"
+      className="flex gap-3 p-3 rounded-[10px] border border-hairline bg-surface-raised hover:border-black/12 transition-colors group"
     >
       <div className="flex flex-col items-center shrink-0 pt-1">
         <div className="w-0.5 h-full min-h-[32px] rounded-full bg-primary/40 group-hover:bg-primary transition-colors" />
@@ -427,13 +427,13 @@ export default function CalendarPage() {
       <div className="flex-1 overflow-y-auto p-6">
         {/* Month nav */}
         <div className="flex items-center gap-3 mb-6">
-          <button onClick={prevMonth} className="p-1.5 rounded-[6px] text-muted hover:text-ink hover:bg-white/5 transition-colors">
+          <button onClick={prevMonth} className="p-1.5 rounded-[6px] text-muted hover:text-ink hover:bg-black/5 transition-colors">
             <ChevronLeft className="w-4 h-4" />
           </button>
           <span className="text-[15px] font-semibold text-ink min-w-[160px] text-center">
             {viewMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
           </span>
-          <button onClick={nextMonth} className="p-1.5 rounded-[6px] text-muted hover:text-ink hover:bg-white/5 transition-colors">
+          <button onClick={nextMonth} className="p-1.5 rounded-[6px] text-muted hover:text-ink hover:bg-black/5 transition-colors">
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>

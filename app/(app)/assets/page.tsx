@@ -50,14 +50,14 @@ const TYPE_COLOR: Record<AssetType, string> = {
 
 const TYPE_BG: Record<AssetType, string> = {
   image: 'bg-blue-500/8', video: 'bg-purple-500/8', document: 'bg-green-500/8',
-  audio: 'bg-yellow-500/8', font: 'bg-pink-500/8', other: 'bg-white/4',
+  audio: 'bg-yellow-500/8', font: 'bg-pink-500/8', other: 'bg-black/4',
 }
 
 // ─── Tag chip ────────────────────────────────────────────────────────────────
 
 function TagChip({ tag, onRemove }: { tag: string; onRemove?: () => void }) {
   return (
-    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/8 border border-hairline text-[11px] text-steel">
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/5 border border-hairline text-[11px] text-steel">
       {tag}
       {onRemove && (
         <button onClick={onRemove} className="text-muted hover:text-ink transition-colors">
@@ -111,7 +111,7 @@ function AssetCard({ asset, selected, onClick, onDelete }: {
       onClick={onClick}
       className={cn(
         'group relative rounded-[12px] border cursor-pointer transition-all overflow-hidden bg-surface-raised',
-        selected ? 'border-white/50 ring-1 ring-white/20' : 'border-hairline hover:border-white/25',
+        selected ? 'border-black/25 ring-1 ring-black/12' : 'border-hairline hover:border-black/15',
       )}
     >
       {/* Thumbnail */}
@@ -154,7 +154,7 @@ function AssetRow({ asset, selected, onClick, onDelete }: {
       onClick={onClick}
       className={cn(
         'group flex items-center gap-3 px-3 py-2 rounded-[8px] cursor-pointer transition-colors',
-        selected ? 'bg-white/10' : 'hover:bg-white/5',
+        selected ? 'bg-black/8' : 'hover:bg-black/5',
       )}
     >
       <div className={cn('w-9 h-9 rounded-[8px] flex items-center justify-center shrink-0 overflow-hidden', TYPE_BG[asset.type])}>
@@ -265,7 +265,7 @@ function DetailPanel({ asset, collections, onClose, onUpdate, onDelete, onDownlo
               onChange={(e) => setName(e.target.value)}
               onBlur={saveName}
               onKeyDown={(e) => { if (e.key === 'Enter') saveName(); if (e.key === 'Escape') { setName(asset.name); setEditingName(false) } }}
-              className="w-full rounded-[6px] border border-white/30 bg-surface-raised px-2 py-1.5 text-[13px] text-ink outline-none"
+              className="w-full rounded-[6px] border border-black/20 bg-surface-raised px-2 py-1.5 text-[13px] text-ink outline-none"
             />
           ) : (
             <button
@@ -292,7 +292,7 @@ function DetailPanel({ asset, collections, onClose, onUpdate, onDelete, onDownlo
           <select
             value={asset.collectionId ?? ''}
             onChange={(e) => onUpdate({ collectionId: e.target.value || undefined })}
-            className="w-full rounded-[8px] border border-hairline bg-surface-raised px-2 py-1.5 text-[13px] text-ink outline-none focus:border-white/30"
+            className="w-full rounded-[8px] border border-hairline bg-surface-raised px-2 py-1.5 text-[13px] text-ink outline-none focus:border-black/20"
           >
             <option value="">No collection</option>
             {collections.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -508,7 +508,7 @@ export default function AssetsPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-canvas/90 backdrop-blur-sm border-2 border-dashed border-white/30 rounded-[16px] m-2"
+            className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-canvas/90 backdrop-blur-sm border-2 border-dashed border-black/20 rounded-[16px] m-2"
           >
             <Upload className="w-10 h-10 text-steel mb-3" />
             <p className="text-[15px] font-medium text-ink">Drop files to upload</p>
@@ -546,7 +546,7 @@ export default function AssetsPage() {
             onClick={() => setColFilter('all')}
             className={cn(
               'flex items-center gap-2.5 mx-2 px-2 py-1.5 rounded-[7px] text-[13px] transition-colors text-left',
-              colFilter === 'all' ? 'bg-white/10 text-ink' : 'text-steel hover:bg-white/5 hover:text-ink',
+              colFilter === 'all' ? 'bg-black/8 text-ink' : 'text-steel hover:bg-black/5 hover:text-ink',
             )}
           >
             <FolderOpen className="w-3.5 h-3.5 shrink-0" />
@@ -560,7 +560,7 @@ export default function AssetsPage() {
               onClick={() => setColFilter('__none')}
               className={cn(
                 'flex items-center gap-2.5 mx-2 px-2 py-1.5 rounded-[7px] text-[13px] transition-colors text-left',
-                colFilter === '__none' ? 'bg-white/10 text-ink' : 'text-steel hover:bg-white/5 hover:text-ink',
+                colFilter === '__none' ? 'bg-black/8 text-ink' : 'text-steel hover:bg-black/5 hover:text-ink',
               )}
             >
               <Folder className="w-3.5 h-3.5 shrink-0" />
@@ -577,7 +577,7 @@ export default function AssetsPage() {
                   onClick={() => setColFilter(c.id)}
                   className={cn(
                     'flex-1 flex items-center gap-2.5 px-2 py-1.5 rounded-[7px] text-[13px] transition-colors text-left',
-                    colFilter === c.id ? 'bg-white/10 text-ink' : 'text-steel hover:bg-white/5 hover:text-ink',
+                    colFilter === c.id ? 'bg-black/8 text-ink' : 'text-steel hover:bg-black/5 hover:text-ink',
                   )}
                 >
                   <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: c.color }} />
@@ -605,7 +605,7 @@ export default function AssetsPage() {
           ) : (
             <button
               onClick={() => setShowNewCol(true)}
-              className="flex items-center gap-2 mx-3 mb-3 px-2 py-1.5 rounded-[7px] text-[12px] text-muted hover:text-ink hover:bg-white/5 transition-colors"
+              className="flex items-center gap-2 mx-3 mb-3 px-2 py-1.5 rounded-[7px] text-[12px] text-muted hover:text-ink hover:bg-black/5 transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               New collection
@@ -624,7 +624,7 @@ export default function AssetsPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search assets or tags…"
-                className="w-full bg-surface-raised border border-hairline rounded-[8px] pl-8 pr-3 py-1.5 text-[13px] text-ink placeholder:text-muted outline-none focus:border-white/30 transition-colors"
+                className="w-full bg-surface-raised border border-hairline rounded-[8px] pl-8 pr-3 py-1.5 text-[13px] text-ink placeholder:text-muted outline-none focus:border-black/20 transition-colors"
               />
               {search && (
                 <button onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted hover:text-ink">
@@ -641,7 +641,7 @@ export default function AssetsPage() {
                   onClick={() => setTypeFilter(f.value)}
                   className={cn(
                     'px-2.5 py-1 rounded-[6px] text-[12px] font-medium transition-colors',
-                    typeFilter === f.value ? 'bg-primary text-canvas' : 'text-steel hover:bg-white/5 hover:text-ink',
+                    typeFilter === f.value ? 'bg-primary text-canvas' : 'text-steel hover:bg-black/5 hover:text-ink',
                   )}
                 >
                   {f.label}
@@ -655,13 +655,13 @@ export default function AssetsPage() {
             <div className="flex items-center rounded-[8px] border border-hairline overflow-hidden">
               <button
                 onClick={() => setViewMode('grid')}
-                className={cn('p-1.5 transition-colors', viewMode === 'grid' ? 'bg-white/10 text-ink' : 'text-muted hover:text-ink')}
+                className={cn('p-1.5 transition-colors', viewMode === 'grid' ? 'bg-black/8 text-ink' : 'text-muted hover:text-ink')}
               >
                 <LayoutGrid className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setViewMode('list')}
-                className={cn('p-1.5 transition-colors border-l border-hairline', viewMode === 'list' ? 'bg-white/10 text-ink' : 'text-muted hover:text-ink')}
+                className={cn('p-1.5 transition-colors border-l border-hairline', viewMode === 'list' ? 'bg-black/8 text-ink' : 'text-muted hover:text-ink')}
               >
                 <List className="w-4 h-4" />
               </button>

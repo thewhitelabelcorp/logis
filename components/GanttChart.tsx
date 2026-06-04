@@ -6,15 +6,15 @@ import * as d3 from 'd3'
 import type { Task, Member } from '@/lib/types'
 
 const PRIORITY_BAR: Record<string, string> = {
-  low:    'bg-white/25',
-  medium: 'bg-white/50',
+  low:    'bg-zinc-300',
+  medium: 'bg-zinc-400',
   high:   'bg-yellow-400/80',
   urgent: 'bg-red-400/90',
 }
 
 const PRIORITY_BORDER: Record<string, string> = {
-  low:    'border-white/20',
-  medium: 'border-white/40',
+  low:    'border-black/12',
+  medium: 'border-black/25',
   high:   'border-yellow-400/60',
   urgent: 'border-red-400/60',
 }
@@ -143,7 +143,7 @@ export function GanttChart({ tasks, members, filterAssignee }: GanttChartProps) 
                         'w-1.5 h-1.5 rounded-full shrink-0',
                         task.priority === 'urgent' ? 'bg-red-400' :
                         task.priority === 'high'   ? 'bg-yellow-400' :
-                        task.priority === 'medium' ? 'bg-white/50' : 'bg-white/20',
+                        task.priority === 'medium' ? 'bg-zinc-400' : 'bg-black/12',
                       ].join(' ')}
                     />
                     <div className="flex-1 min-w-0">
@@ -153,7 +153,7 @@ export function GanttChart({ tasks, members, filterAssignee }: GanttChartProps) 
                       )}
                     </div>
                     {assignee && (
-                      <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-[8px] font-bold text-ink shrink-0">
+                      <div className="w-5 h-5 rounded-full bg-black/8 flex items-center justify-center text-[8px] font-bold text-ink shrink-0">
                         {memberInitials(assignee.name)}
                       </div>
                     )}
@@ -201,7 +201,7 @@ export function GanttChart({ tasks, members, filterAssignee }: GanttChartProps) 
               {/* Today marker header */}
               {todayX > 0 && (
                 <div
-                  className="absolute bottom-0 w-px bg-white/60"
+                  className="absolute bottom-0 w-px bg-zinc-500"
                   style={{ left: todayX, height: HEADER_H }}
                 />
               )}
@@ -221,10 +221,10 @@ export function GanttChart({ tasks, members, filterAssignee }: GanttChartProps) 
               {/* Today line */}
               {todayX > 0 && (
                 <div
-                  className="absolute top-0 bottom-0 w-px bg-white/30 z-10"
+                  className="absolute top-0 bottom-0 w-px bg-black/20 z-10"
                   style={{ left: todayX }}
                 >
-                  <div className="absolute -top-0 -left-[3px] w-1.5 h-1.5 rounded-full bg-white/60" />
+                  <div className="absolute -top-0 -left-[3px] w-1.5 h-1.5 rounded-full bg-zinc-500" />
                 </div>
               )}
 
@@ -284,8 +284,8 @@ export function GanttChart({ tasks, members, filterAssignee }: GanttChartProps) 
       <div className="shrink-0 border-t border-hairline px-4 py-2 flex items-center gap-6">
         <span className="text-[10px] uppercase tracking-wide text-muted font-medium">Priority</span>
         {[
-          { label: 'Low',    cls: 'bg-white/25' },
-          { label: 'Medium', cls: 'bg-white/50' },
+          { label: 'Low',    cls: 'bg-zinc-300' },
+          { label: 'Medium', cls: 'bg-zinc-400' },
           { label: 'High',   cls: 'bg-yellow-400/80' },
           { label: 'Urgent', cls: 'bg-red-400/90' },
         ].map((p) => (
@@ -295,7 +295,7 @@ export function GanttChart({ tasks, members, filterAssignee }: GanttChartProps) 
           </div>
         ))}
         <div className="flex items-center gap-1.5 ml-4">
-          <div className="w-px h-3 bg-white/60" />
+          <div className="w-px h-3 bg-zinc-500" />
           <span className="text-[11px] text-steel">Today</span>
         </div>
         <div className="flex items-center gap-1.5">

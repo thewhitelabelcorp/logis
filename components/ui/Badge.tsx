@@ -10,12 +10,12 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default:     'border-white/10 bg-white/5 text-steel',
-        secondary:   'border-white/20 bg-white/10 text-ink',
-        success:     'border-green-500/20 bg-green-500/15 text-green-300',
-        warning:     'border-yellow-500/20 bg-yellow-500/15 text-yellow-300',
-        destructive: 'border-red-500/20 bg-red-500/15 text-red-300',
-        info:        'border-blue-500/20 bg-blue-500/15 text-blue-300',
+        default:     'border-black/10 bg-black/5 text-steel',
+        secondary:   'border-black/15 bg-black/8 text-ink',
+        success:     'border-green-500/20 bg-green-500/10 text-green-700',
+        warning:     'border-yellow-500/20 bg-yellow-500/10 text-yellow-700',
+        destructive: 'border-red-500/20 bg-red-500/10 text-red-700',
+        info:        'border-blue-500/20 bg-blue-500/10 text-blue-700',
         outline:     'border-hairline bg-transparent text-steel',
       },
     },
@@ -36,25 +36,25 @@ export function BadgeVariant({ className, variant, ...props }: BadgeVariantProps
 type Status = ContentStatus | CampaignStatus | TaskStatus | Role | 'ok' | 'warning' | 'exceeded' | 'unlimited'
 
 const colorMap: Record<string, string> = {
-  draft:       'bg-white/5 text-steel border border-white/10',
-  review:      'bg-blue-500/15 text-blue-300 border border-blue-500/20',
-  approved:    'bg-green-500/15 text-green-300 border border-green-500/20',
-  published:   'bg-white/10 text-ink border border-white/20',
-  archived:    'bg-white/5 text-muted border border-white/10',
-  active:      'bg-green-500/15 text-green-300 border border-green-500/20',
-  paused:      'bg-yellow-500/15 text-yellow-300 border border-yellow-500/20',
-  complete:    'bg-white/5 text-steel border border-white/10',
-  ok:          'bg-green-500/15 text-green-300 border border-green-500/20',
-  warning:     'bg-yellow-500/15 text-yellow-300 border border-yellow-500/20',
-  exceeded:    'bg-red-500/15 text-red-300 border border-red-500/20',
-  unlimited:   'bg-white/5 text-steel border border-white/10',
-  owner:       'bg-white/10 text-ink border border-white/20',
-  manager:     'bg-blue-500/15 text-blue-300 border border-blue-500/20',
-  contributor: 'bg-white/5 text-steel border border-white/10',
-  viewer:      'bg-white/5 text-muted border border-white/10',
-  todo:        'bg-white/5 text-steel border border-white/10',
-  in_progress: 'bg-blue-500/15 text-blue-300 border border-blue-500/20',
-  done:        'bg-green-500/15 text-green-300 border border-green-500/20',
+  draft:       'bg-black/5 text-steel border border-black/10',
+  review:      'bg-blue-500/10 text-blue-700 border border-blue-500/20',
+  approved:    'bg-green-500/10 text-green-700 border border-green-500/20',
+  published:   'bg-black/8 text-ink border border-black/15',
+  archived:    'bg-black/5 text-muted border border-black/10',
+  active:      'bg-green-500/10 text-green-700 border border-green-500/20',
+  paused:      'bg-yellow-500/10 text-yellow-700 border border-yellow-500/20',
+  complete:    'bg-black/5 text-steel border border-black/10',
+  ok:          'bg-green-500/10 text-green-700 border border-green-500/20',
+  warning:     'bg-yellow-500/10 text-yellow-700 border border-yellow-500/20',
+  exceeded:    'bg-red-500/10 text-red-700 border border-red-500/20',
+  unlimited:   'bg-black/5 text-steel border border-black/10',
+  owner:       'bg-black/8 text-ink border border-black/15',
+  manager:     'bg-blue-500/10 text-blue-700 border border-blue-500/20',
+  contributor: 'bg-black/5 text-steel border border-black/10',
+  viewer:      'bg-black/5 text-muted border border-black/10',
+  todo:        'bg-black/5 text-steel border border-black/10',
+  in_progress: 'bg-blue-500/10 text-blue-700 border border-blue-500/20',
+  done:        'bg-green-500/10 text-green-700 border border-green-500/20',
 }
 
 interface BadgeProps {
@@ -68,7 +68,7 @@ export function Badge({ status, label, className = '' }: BadgeProps) {
     <span
       className={cn(
         'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wide',
-        colorMap[status] ?? 'bg-white/5 text-steel border border-white/10',
+        colorMap[status] ?? 'bg-black/5 text-steel border border-black/10',
         className,
       )}
     >

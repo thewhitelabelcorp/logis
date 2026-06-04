@@ -58,7 +58,7 @@ export function LoadingScreen() {
 
           {/* Divider line */}
           <motion.div
-            className="h-px bg-white/20 mb-5"
+            className="h-px bg-black/12 mb-5"
             initial={{ width: 0 }}
             animate={{ width: 160 }}
             transition={{ duration: 0.8, delay: 0.8, ease: [0.4, 0, 0.2, 1] }}
@@ -69,7 +69,7 @@ export function LoadingScreen() {
             {[0, 1, 2].map((i) => (
               <motion.div
                 key={i}
-                className="w-1 h-1 rounded-full bg-white/40"
+                className="w-1 h-1 rounded-full bg-black/12"
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ opacity: [0, 1, 0.3], scale: [0, 1, 0.8] }}
                 transition={{

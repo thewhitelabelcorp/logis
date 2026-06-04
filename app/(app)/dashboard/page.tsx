@@ -52,7 +52,7 @@ function StatCard({
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="group rounded-[14px] border border-hairline bg-surface-raised p-4 hover:border-white/20 transition-colors cursor-pointer"
+        className="group rounded-[14px] border border-hairline bg-surface-raised p-4 hover:border-black/12 transition-colors cursor-pointer"
       >
         <div className="flex items-start justify-between mb-3">
           <div className={`w-8 h-8 rounded-[8px] flex items-center justify-center ${accent}`}>
@@ -124,7 +124,7 @@ function TaskPipeline({ tasks }: { tasks: Task[] }) {
 function MemberRow({ member, taskCount, overdueCount }: { member: Member; taskCount: number; overdueCount: number }) {
   return (
     <div className="flex items-center gap-3 py-2.5 border-b border-hairline last:border-0">
-      <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[11px] font-bold text-ink shrink-0">
+      <div className="w-8 h-8 rounded-full bg-black/8 flex items-center justify-center text-[11px] font-bold text-ink shrink-0">
         {initials(member.name)}
       </div>
       <div className="flex-1 min-w-0">
@@ -370,7 +370,7 @@ export default function DashboardPage() {
                 const pct = Math.min((c.tokensUsed / c.tokenBudget) * 100, 100)
                 return (
                   <Link key={c.id} href={`/campaigns/${c.id}`} className="block">
-                    <div className="rounded-[10px] border border-hairline bg-surface p-3 hover:border-white/20 transition-colors">
+                    <div className="rounded-[10px] border border-hairline bg-surface p-3 hover:border-black/12 transition-colors">
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-[13px] font-medium text-ink truncate">{c.name}</span>
                         <Badge status={budgetStatus} label={budgetStatus} />
@@ -402,7 +402,7 @@ export default function DashboardPage() {
                 <Link
                   key={item.id}
                   href="/content"
-                  className="flex items-center justify-between p-2.5 rounded-[8px] border border-hairline hover:border-white/20 transition-colors"
+                  className="flex items-center justify-between p-2.5 rounded-[8px] border border-hairline hover:border-black/12 transition-colors"
                 >
                   <div className="min-w-0">
                     <div className="text-[13px] font-medium text-ink truncate">{item.title}</div>

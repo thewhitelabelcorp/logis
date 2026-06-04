@@ -41,8 +41,8 @@ function ToolChip({ result }: { result: AssistantToolResult }) {
     <span className={cn(
       'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium',
       result.success
-        ? 'bg-green-500/10 border border-green-500/15 text-green-400'
-        : 'bg-red-500/10 border border-red-500/15 text-red-400',
+        ? 'bg-green-500/10 border border-green-500/20 text-green-700'
+        : 'bg-red-500/10 border border-red-500/20 text-red-700',
     )}>
       {icon} {summary}
     </span>
@@ -57,7 +57,7 @@ function CompactMessage({ msg }: { msg: ChatMessage }) {
     <div className={cn('flex gap-2 items-start', isUser && 'flex-row-reverse')}>
       <div className={cn(
         'w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5',
-        isUser ? 'bg-white/10' : 'bg-primary/10 border border-primary/15',
+        isUser ? 'bg-black/8' : 'bg-primary/10 border border-primary/15',
       )}>
         {isUser
           ? <span className="text-[9px] text-steel">U</span>
@@ -265,7 +265,7 @@ export function AssistantBar() {
         {hasMessages && (
           <button
             onClick={handleClear}
-            className="w-5 h-5 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-white/8 transition-colors shrink-0"
+            className="w-5 h-5 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-black/5 transition-colors shrink-0"
             title="Clear conversation"
           >
             <RotateCcw className="w-3 h-3" />
@@ -276,7 +276,7 @@ export function AssistantBar() {
         {hasMessages && (
           <button
             onClick={() => setPanelOpen((v) => !v)}
-            className="w-5 h-5 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-white/8 transition-colors shrink-0"
+            className="w-5 h-5 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-black/5 transition-colors shrink-0"
           >
             {panelOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
           </button>
