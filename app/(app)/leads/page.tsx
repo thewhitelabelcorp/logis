@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { getSettings, saveSettings, getLeads, saveLeads, updateLead, deleteLead, deleteLeadsByStatus } from '@/lib/store'
 import type { Lead, LeadStatus, AppSettings } from '@/lib/types'
+import { callClassifyAPI } from '@/lib/ai-client'
 
 // ─── Google GIS local types ───────────────────────────────────────────────────
 
@@ -373,27 +374,20 @@ export default function LeadsPage() {
       snippet: l.snippet,
     }))
 
-    const res = await fetch('/api/classify', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-openrouter-key': s.openrouterApiKey,
-      },
-      body: JSON.stringify({
-        model: s.openrouterModel || 'openai/gpt-4o-mini',
-        response_format: { type: 'json_object' },
-        messages: [
-          {
-            role: 'system',
-            content: `You are an email classifier for B2B lead qualification. Classify each email as "hot" (genuine business inquiry, potential client, partnership, important business communication) or "spam" (promotional, automated, newsletter, unsolicited marketing). Return valid JSON: {"results": [{"id": "...", "status": "hot"|"spam", "reason": "one sentence why"}]}`,
-          },
-          {
-            role: 'user',
-            content: JSON.stringify(input),
-          },
-        ],
-        max_tokens: 1000,
-      }),
+    const res = await callClassifyAPI({
+      apiKey: s.openrouterApiKey,
+      model: s.openrouterModel || 'openai/gpt-4o-mini',
+      response_format: { type: 'json_object' },
+      messages: [
+        {
+          role: 'system',
+          content: `You are an email classifier for B2B lead qualification. Classify each email as "hot" (genuine business inquiry, potential client, partnership, important business communication) or "spam" (promotional, automated, newsletter, unsolicited marketing). Return valid JSON: {"results": [{"id": "...", "status": "hot"|"spam", "reason": "one sentence why"}]}`,
+        },
+        {
+          role: 'user',
+          content: JSON.stringify(input),
+        },
+      ],
     })
 
     if (!res.ok) {

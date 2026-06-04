@@ -175,7 +175,7 @@ export default function CampaignsPage() {
               const budgetStatus = getCampaignBudgetStatus(c)
               const pct = Math.min((c.tokensUsed / c.tokenBudget) * 100, 100)
               return (
-                <Link key={c.id} href={`/campaigns/${c.id}`}>
+                <Link key={c.id} href={`/campaigns/detail?id=${c.id}`}>
                   <Card raised className="hover:border-primary/30 transition-colors cursor-pointer h-full">
                     <div className="flex items-start justify-between mb-3">
                       <h3 className="text-[14px] font-semibold text-ink">{c.name}</h3>

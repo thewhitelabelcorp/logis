@@ -46,6 +46,7 @@ export default function SettingsPage() {
     openrouterApiKey: '',
     openrouterModel:  'openai/gpt-4o-mini',
     assistantModel:   'anthropic/claude-sonnet-4-5',
+    anthropicApiKey:  '',
     googleClientId:   '',
   })
   const [saved, setSaved] = useState(false)
@@ -124,6 +125,29 @@ export default function SettingsPage() {
               </SelectContent>
             </Select>
           </div>
+        </Section>
+
+        {/* Anthropic API Key (for Studio content generation in desktop app) */}
+        <Section title="AI — Anthropic (Studio)">
+          <p className="text-[12px] text-steel -mt-2">
+            Used by the Content Studio to generate marketing copy directly via Anthropic Claude.
+            Get your API key at{' '}
+            <a
+              href="https://console.anthropic.com/keys"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-info underline underline-offset-2"
+            >
+              console.anthropic.com/keys
+            </a>
+          </p>
+          <Input
+            label="API Key"
+            type="password"
+            placeholder="sk-ant-..."
+            value={form.anthropicApiKey}
+            onChange={(e) => set('anthropicApiKey', e.target.value)}
+          />
         </Section>
 
         {/* Google Gmail Settings */}

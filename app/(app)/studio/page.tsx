@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useRef, useCallback } from 'react'
+import { useEffect, useState, useRef, useCallback, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Topbar } from '@/components/layout/Topbar'
 import { Card } from '@/components/ui/Card'
@@ -18,8 +18,10 @@ import {
   getMember,
   getMemberBudgetStatus,
   getMemberTokenUsage,
+  getSettings,
 } from '@/lib/store'
-import type { Campaign, Brand, ContentType, Channel, GenerateResponse } from '@/lib/types'
+import type { Campaign, Brand, ContentType, Channel } from '@/lib/types'
+import { callGenerateAPI } from '@/lib/ai-client'
 
 const MODELS = [
   { id: 'claude-sonnet-4-6', label: 'Claude Sonnet 4.6', note: 'Best quality' },
@@ -29,7 +31,7 @@ const MODELS = [
 const CONTENT_TYPES: ContentType[] = ['post', 'email', 'ad_copy', 'landing_page', 'brief', 'report']
 const CHANNELS: Channel[] = ['linkedin', 'x', 'instagram', 'email', 'web']
 
-export default function StudioPage() {
+function StudioContent() {
   const searchParams = useSearchParams()
   const [campaigns, setCampaigns] = useState<Campaign[]>([])
   const [brands, setBrands] = useState<Brand[]>([])
@@ -92,23 +94,13 @@ export default function StudioPage() {
     setSaved(false)
 
     try {
-      const res = await fetch('/api/ai/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          prompt,
-          model,
-          campaignId: selectedCampaignId || undefined,
-          brandContext: buildContext(),
-        }),
+      const settings = getSettings()
+      const data = await callGenerateAPI({
+        prompt,
+        model,
+        brandContext: buildContext(),
+        anthropicApiKey: settings.anthropicApiKey,
       })
-
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({ error: 'Generation failed' }))
-        throw new Error(err.error || 'Generation failed')
-      }
-
-      const data: GenerateResponse = await res.json()
       setOutput(data.content)
       setLastTokens({ input: data.inputTokens, output: data.outputTokens })
 
@@ -336,5 +328,13 @@ export default function StudioPage() {
         </div>
       </div>
     </>
+  )
+}
+
+export default function StudioPage() {
+  return (
+    <Suspense>
+      <StudioContent />
+    </Suspense>
   )
 }

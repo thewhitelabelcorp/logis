@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useEffect, useState, Suspense } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { Topbar } from '@/components/layout/Topbar'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
@@ -10,23 +10,22 @@ import { getCampaign, getContent, getLedger, getCampaignBudgetStatus, updateCamp
 import type { Campaign, Content, TokenLedgerEntry, CampaignStatus } from '@/lib/types'
 import Link from 'next/link'
 
-export default function CampaignDetailPage(props: PageProps<'/campaigns/[id]'>) {
+function CampaignDetail() {
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const id = searchParams.get('id') ?? ''
   const [campaign, setCampaign] = useState<Campaign | null>(null)
   const [content, setContent] = useState<Content[]>([])
   const [ledger, setLedger] = useState<TokenLedgerEntry[]>([])
 
   useEffect(() => {
-    async function load() {
-      const { id } = await props.params
-      const c = getCampaign(id)
-      if (!c) { router.push('/campaigns'); return }
-      setCampaign(c)
-      setContent(getContent(id))
-      setLedger(getLedger(id))
-    }
-    load()
-  }, [props.params, router])
+    if (!id) { router.push('/campaigns'); return }
+    const c = getCampaign(id)
+    if (!c) { router.push('/campaigns'); return }
+    setCampaign(c)
+    setContent(getContent(id))
+    setLedger(getLedger(id))
+  }, [id, router])
 
   if (!campaign) return null
 
@@ -152,5 +151,13 @@ export default function CampaignDetailPage(props: PageProps<'/campaigns/[id]'>) 
         )}
       </div>
     </>
+  )
+}
+
+export default function CampaignDetailPage() {
+  return (
+    <Suspense>
+      <CampaignDetail />
+    </Suspense>
   )
 }

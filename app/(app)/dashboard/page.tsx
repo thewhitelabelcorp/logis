@@ -369,7 +369,7 @@ export default function DashboardPage() {
                 const budgetStatus = getCampaignBudgetStatus(c)
                 const pct = Math.min((c.tokensUsed / c.tokenBudget) * 100, 100)
                 return (
-                  <Link key={c.id} href={`/campaigns/${c.id}`} className="block">
+                  <Link key={c.id} href={`/campaigns/detail?id=${c.id}`} className="block">
                     <div className="rounded-[10px] border border-hairline bg-surface p-3 hover:border-black/12 transition-colors">
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-[13px] font-medium text-ink truncate">{c.name}</span>

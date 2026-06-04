@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import { getSettings } from '@/lib/store'
 import { ASSISTANT_TOOLS, executeTool, buildContextSnapshot, buildSystemPrompt } from '@/lib/assistant-tools'
 import type { ChatMessage, AssistantToolCall, AssistantToolResult, UsageStats } from '@/lib/types'
+import { callAssistantAPI } from '@/lib/ai-client'
 
 // ─── Compact tool result chip ─────────────────────────────────────────────────
 
@@ -145,16 +146,12 @@ export function AssistantBar() {
 
     try {
       for (let iter = 0; iter < 8; iter++) {
-        const res = await fetch('/api/assistant', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            messages:     apiMessages.current,
-            systemPrompt: systemPrompt.current,
-            tools:        ASSISTANT_TOOLS,
-            model:        settings.assistantModel || 'anthropic/claude-sonnet-4-5',
-            apiKey:       settings.openrouterApiKey,
-          }),
+        const res = await callAssistantAPI({
+          messages:     apiMessages.current,
+          systemPrompt: systemPrompt.current,
+          tools:        ASSISTANT_TOOLS,
+          model:        settings.assistantModel || 'anthropic/claude-sonnet-4-5',
+          apiKey:       settings.openrouterApiKey,
         })
 
         const data = await res.json() as {

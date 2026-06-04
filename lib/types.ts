@@ -168,6 +168,7 @@ export interface AppSettings {
   openrouterApiKey: string
   openrouterModel: string
   assistantModel: string
+  anthropicApiKey: string
   googleClientId: string
   googleAccessToken?: string
   googleTokenExpiry?: number

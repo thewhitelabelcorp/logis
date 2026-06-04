@@ -318,6 +318,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   openrouterApiKey: '',
   openrouterModel: 'openai/gpt-4o-mini',
   assistantModel: 'anthropic/claude-sonnet-4-5',
+  anthropicApiKey: '',
   googleClientId: '',
 }
 
